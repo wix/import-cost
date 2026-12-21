@@ -1,4 +1,7 @@
-if (typeof self !== 'undefined') {
+// Only shim the web worker globals when there is no Node-compatible `process` (vscode web).
+// Runtimes such as Bun define `self` too, and replacing their `process` breaks the extension host.
+const hasNodeProcess = typeof process !== 'undefined' && !!(process.versions && process.versions.node);
+if (typeof self !== 'undefined' && !hasNodeProcess) {
   /* global self */
   //hacks for global scope of web worker
   self.setImmediate = self.setImmediate || (fn => setTimeout(fn, 0));
